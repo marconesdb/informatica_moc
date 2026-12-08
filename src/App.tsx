@@ -1,3 +1,5 @@
+
+import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import { useState, useEffect, useCallback } from "react";
 import informatica from "./assets/informatica.png";
 import office365 from "./assets/office365.png";
@@ -67,8 +69,13 @@ const Nav = () => {
               {l.name}
             </a>
           ))}
-          <a href="#contact" className="bg-zinc-900 text-white px-5 py-2 rounded-full text-sm font-medium no-underline hover:bg-zinc-700 transition-colors">
-            Contratar
+          <a
+            href="https://wa.me/5538992182727?text=Ol%C3%A1%2C%20Marcone!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20do%20servi%C3%A7o..."
+            target="_blank"
+            rel="noopener noreferrer"
+            className="bg-zinc-900 text-white px-5 py-2 rounded-full text-sm font-medium no-underline hover:bg-zinc-700 transition-colors"
+          >
+            Pedir Orçamento
           </a>
         </div>
 
@@ -124,10 +131,10 @@ const Hero = () => (
         </h1>
 
         <p className="text-base sm:text-lg text-zinc-500 mb-8 max-w-xl leading-relaxed">
-          Olá, sou Técnico em Informática e Especialista em Tecnologia e Desenvolvimento de Sistemas<strong className="text-zinc-900"></strong> com foco em criar interfaces modernas, sistemas eficientes e soluções completas para impulsionar negócios. Transformo ideias em ferramentas digitais práticas e inovadoras, sempre com atenção à performance e à experiência do usuário.</p>
+          Olá, sou especialista em Tecnologia e Desenvolvimento de Sistemas, Técnico em Informática, <strong className="text-zinc-900"></strong> realizo manutenção em Desktops e Notebooks. Crio interfaces modernas de sites para impulsionar negócios. Transformo ideias em ferramentas digitais práticas e inovadoras, sempre com atenção à performance e à experiência do usuário. </p>
 
         <div className="flex flex-wrap gap-4">
-          <a href="https://wa.me/5538992182727" target="_blank" rel="noopener noreferrer"
+          <a href="https://wa.me/5538992182727?text=Ol%C3%A1%2C%20Marcone!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento%20do%20servi%C3%A7o..." target="_blank" rel="noopener noreferrer"
             className="bg-emerald-500 text-white px-6 sm:px-8 py-3 rounded-xl font-semibold no-underline flex items-center gap-2 hover:bg-emerald-600 transition-colors text-sm sm:text-base">
             Vamos Conversar <ChevronRightIcon />
           </a>
@@ -138,7 +145,7 @@ const Hero = () => (
         </div>
 
         <ul className="mt-10 flex items-center gap-6 opacity-40 grayscale list-none p-0 m-0 mt-10">
-          {[{ Icon: MonitorIcon, label: "Web" }, { Icon: SmartphoneIcon, label: "Mobile" }, { Icon: ServerIcon, label: "Sistemas" }].map(({ Icon, label }) => (
+          {[{ Icon: MonitorIcon, label: "Web, Sites, Landing Pages" }].map(({ Icon, label, description }) => (
             <li key={label} className="flex items-center gap-2 text-sm font-medium">
               <Icon />{label}
             </li>
@@ -359,7 +366,7 @@ const PRODUCTS = [
     tagline: "Word, Excel, PowerPoint, Outlook e mais",
     price: "Sob consulta",
     features: [
-      "Licença original ativada em seu nome",
+      "Licença ativada no dispositivo do cliente",
       "Instalação e configuração inclusas",
       "Compatível com Windows e Mac",
     ],
@@ -371,7 +378,7 @@ const PRODUCTS = [
     tagline: "Antivírus e proteção completa contra ameaças",
     price: "Sob consulta",
     features: [
-      "Licença original de 1 a 5 dispositivos",
+      "Licença de 1 a 5 dispositivos",
       "Instalação, configuração e primeira varredura",
       "Suporte para renovação anual",
     ],
@@ -380,10 +387,10 @@ const PRODUCTS = [
     icon: <WindowAppIcon />,
     image: windows11,
     name: "Windows 11",
-    tagline: "Sistema operacional original, Home ou Pro",
+    tagline: "Sistema operacional, Home ou Pro",
     price: "Sob consulta",
     features: [
-      "Ativação original garantida",
+      "Ativação garantida",
       "Instalação limpa com backup dos seus arquivos",
       "Drivers e atualizações configurados",
     ],
@@ -402,12 +409,12 @@ const Products = () => {
             <p className="text-xs font-bold text-zinc-400 tracking-widest uppercase mb-2">Licenciamento</p>
             <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Produtos e Licenças de Software</h2>
             <p className="text-zinc-500 mt-3 max-w-xl text-sm sm:text-base leading-relaxed">
-              Venda de licenças originais com instalação inclusa. Sem pirataria, sem dor de cabeça:
+              Venda de licenças com instalação inclusa. Sem pirataria, sem dor de cabeça:
               você recebe o produto ativado e pronto para usar.
             </p>
           </div>
           <span className="hidden sm:inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-100 text-xs font-semibold text-emerald-700">
-            <BadgeCheckIcon /> 100% Original
+
           </span>
         </div>
 
@@ -433,9 +440,7 @@ const Products = () => {
                 <div className="w-12 h-12 bg-zinc-900 text-white rounded-xl flex items-center justify-center shrink-0">
                   {p.icon}
                 </div>
-                <span className="text-[11px] font-semibold text-zinc-400 uppercase tracking-wide border border-zinc-200 rounded-full px-2.5 py-1">
-                  Licença original
-                </span>
+              
               </div>
 
               <h3 className="text-lg font-bold mb-1">{p.name}</h3>
@@ -597,62 +602,7 @@ const ImageCarousel = () => {
   );
 };
 
-// ── Contact ────────────────────────────────────────────────────────────────
-const Contact = () => {
-  const contacts = [
-    { icon: <MailIcon />, label: "E-mail", value: "marconebritt@gmail.com", href: "mailto:marconebritt@gmail.com" },
-    { icon: <GithubIcon />, label: "GitHub", value: "github.com/marconesdb", href: "https://github.com/marconesdb" },
-    { icon: <LinkedinIcon />, label: "LinkedIn", value: "linkedin.com/in/marconesb/", href: "https://www.linkedin.com/in/marconesb/" },
-  ];
-  const phones = [
-    { label: "Telefone 1", value: "(38) 99218-2727", href: "tel:+5538992182727" },
-    { label: "Telefone 2", value: "(38) 99913-8667", href: "tel:+5538999138667" },
-  ];
 
-  return (
-    <section id="contact" className="py-20 sm:py-24 bg-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="mb-10 sm:mb-12">
-          <p className="text-xs font-bold text-zinc-400 tracking-widest uppercase mb-2">Fale comigo</p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">Entre em Contato</h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-4 sm:mb-6">
-          {contacts.map(({ icon, label, value, href }) => (
-            <a key={label} href={href} target="_blank" rel="noopener noreferrer"
-              className="flex items-center gap-4 p-5 sm:p-6 rounded-2xl border border-zinc-100 bg-zinc-50 no-underline text-inherit hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 bg-zinc-900 text-white rounded-xl flex items-center justify-center shrink-0">{icon}</div>
-              <div>
-                <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wide mb-0.5">{label}</p>
-                <p className="text-sm sm:text-base font-medium text-zinc-900">{value}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-10 sm:mb-14">
-          {phones.map(({ label, value, href }) => (
-            <a key={label} href={href}
-              className="flex items-center gap-4 p-5 sm:p-6 rounded-2xl border border-zinc-100 bg-zinc-50 no-underline text-inherit hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
-              <div className="w-11 h-11 sm:w-12 sm:h-12 bg-zinc-900 text-white rounded-xl flex items-center justify-center shrink-0"><PhoneIcon /></div>
-              <div>
-                <p className="text-xs font-semibold text-zinc-400 uppercase tracking-wide mb-0.5">{label}</p>
-                <p className="text-sm sm:text-base font-medium text-zinc-900">{value}</p>
-              </div>
-            </a>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <a href="https://wa.me/5538992182727" target="_blank" rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 bg-emerald-600 text-white px-8 sm:px-10 py-3 sm:py-4 rounded-xl font-semibold no-underline text-sm sm:text-base hover:bg-emerald-700 transition-colors">
-            Falar pelo WhatsApp <ChevronRightIcon />
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-};
 
 // ── Footer ─────────────────────────────────────────────────────────────────
 const Footer = () => (
@@ -684,9 +634,9 @@ export default function App() {
         <Products />
         <Skills />
         <ImageCarousel />
-        <Contact />
       </main>
       <Footer />
+      <FloatingWhatsApp /> 
     </div>
   );
 }

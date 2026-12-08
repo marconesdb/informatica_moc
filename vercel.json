@@ -1,0 +1,1 @@
+{ "redirects": [ { "source": "/(.*)", "has": [ { "type": "host", "value": "informaticamontesclaros.com.br" } ], "destination": "https://www.informaticamontesclaros.com.br/$1", "permanent": true } ] }
