@@ -3,7 +3,7 @@ const FAQ = [
   ["Quanto tempo leva para formatar um computador?", "Em geral, no mesmo dia. Faço backup dos seus arquivos antes e deixo programas e drivers configurados."],
   ["Os orçamentos têm custo?", "Não. Me chame no WhatsApp, explique o problema e recebo você sem compromisso."],
   ["Você faz sites para pessoas físicas?", "Sim: currículo online, portfólio, página de autônomo e sites pessoais. Não atendo empresas."],
-  ["As licenças são originais?", "Sim. Você recebe a licença ativada e a nota fiscal da compra."],
+  ["As licenças são originais?", "Sim."],
 ];
 
 export const Faq = () => (
